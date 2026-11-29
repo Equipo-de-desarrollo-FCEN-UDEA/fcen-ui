@@ -14,6 +14,7 @@ export type UserMenuLink = {
   label: string;
   icon: LucideIcon;
   onClick: () => void;
+  className?: string;
 };
 
 export type UserMenuProps = {
@@ -107,7 +108,10 @@ export const UserMenu = ({
               key={link.label}
               type="button"
               onClick={link.onClick}
-              className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-slate-50 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 dark:text-gray-200 dark:hover:bg-slate-800"
+              className={clsx(
+                "flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-slate-50 hover:text-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 dark:text-gray-200 dark:hover:bg-slate-800",
+                link.className,
+              )}
             >
               <Icon size={18} aria-hidden className="shrink-0 text-gray-500" />
               {link.label}

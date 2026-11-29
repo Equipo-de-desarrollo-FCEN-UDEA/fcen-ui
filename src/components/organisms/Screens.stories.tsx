@@ -6,6 +6,7 @@ import {
   Briefcase,
   Building2,
   CircleCheck,
+  CirclePlay,
   FileCheck,
   FileText,
   History,
@@ -65,6 +66,15 @@ function Shell({ children }: { children: React.ReactNode }) {
             theme={theme}
             onToggleTheme={toggleTheme}
             onSignOut={ignore}
+            actions={
+              <Button
+                label="Tutorial"
+                variant="outline"
+                iconLeft={<CirclePlay size={16} aria-hidden />}
+                onClick={ignore}
+                className="max-sm:hidden"
+              />
+            }
             userMenu={(close) => (
               <UserMenu
                 name="Andrés Ríos"
@@ -76,6 +86,7 @@ function Shell({ children }: { children: React.ReactNode }) {
                   close();
                 }}
                 links={[
+                  { label: "Ver tutorial", icon: CirclePlay, onClick: close, className: "sm:hidden" },
                   { label: "Mis sesiones", icon: MonitorSmartphone, onClick: close },
                   { label: "Mi firma", icon: Signature, onClick: close },
                 ]}

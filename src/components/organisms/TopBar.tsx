@@ -13,6 +13,7 @@ export type TopBarProps = {
   roleLabel?: string;
   roleIcon?: LucideIcon;
   userMenu?: (close: () => void) => ReactNode;
+  actions?: ReactNode;
   theme?: ThemeMode;
   onToggleTheme?: () => void;
   onSignOut?: () => void;
@@ -25,6 +26,7 @@ export const TopBar = ({
   roleLabel,
   roleIcon: RoleIcon = Building2,
   userMenu,
+  actions,
   theme = "light",
   onToggleTheme,
   onSignOut,
@@ -107,6 +109,7 @@ export const TopBar = ({
               <span className="max-sm:sr-only">{theme === "dark" ? "Oscuro" : "Claro"}</span>
             </button>
           )}
+          {actions}
           {onSignOut && (
             <Button
               label="Salir"

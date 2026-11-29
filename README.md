@@ -81,6 +81,10 @@ Dark mode follows the `dark` class on `<html>`.
 
 `PdfFirstPage` draws only the first page of a PDF inside the page, at the width of its container, for previews that do not open a modal. It takes the `file`, a `label` for screen readers and an optional `errorMessage`, shows a spinner while it draws and the message when the file cannot be read. It loads `pdfjs-dist` the same way `DocumentViewer` does.
 
+## Video
+
+`VideoPlayer` plays a video with its own controls: play and pause, a progress bar with the time, subtitles that start on, speed (0.5×, 1×, 1.5× and 2× by default) and full screen. It never starts by itself. It takes the `src`, an optional `subtitlesSrc` (WebVTT) with its `subtitlesLanguage`, and `labels` to rename any control. The video loads with `crossorigin="anonymous"`, so a server on another origin has to allow it with CORS, and `onError` tells the app when the video could not load. On phones every control keeps a touch area of at least 44 px.
+
 ## What is inside
 
 | Group | Components |
@@ -91,7 +95,7 @@ Dark mode follows the `dark` class on `<html>`.
 | Process | Stepper, Timeline, TimelineItem, FileDrop, FileItem |
 | Records | RecordCard, RecordRow |
 | Tables | Table, DataTable and table cell components |
-| Organisms | TopBar, UserMenu, PageHeader, Footer, AppShell, EntityPickerModal, DocumentViewer, PdfFirstPage |
+| Organisms | TopBar, UserMenu, PageHeader, Footer, AppShell, EntityPickerModal, DocumentViewer, PdfFirstPage, VideoPlayer |
 
 Every component has its stories in Storybook, matching the Figma file of SIGA v4, with a light and dark toggle. The test suite also renders every story and checks it with axe.
 

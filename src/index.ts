@@ -96,6 +96,7 @@ export {
   type DocumentViewerProps,
 } from "./components/organisms/DocumentViewer";
 export { PdfFirstPage, type PdfFirstPageProps } from "./components/organisms/PdfFirstPage";
+export { VideoPlayer, type VideoPlayerLabels, type VideoPlayerProps } from "./components/organisms/VideoPlayer";
 export { useCountUp } from "./hooks/useCountUp";
 export {
   DEFAULT_COUNTRY,
