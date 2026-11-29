@@ -157,6 +157,33 @@ describe("TopBar", () => {
   });
 });
 
+describe("TopBar actions and UserMenu links", () => {
+  it("puts the extra actions before Salir and styles each link", async () => {
+    const onHelp = vi.fn();
+    render(
+      <>
+        <TopBar name="Juan Giraldo" actions={<button type="button">Ayuda</button>} onSignOut={vi.fn()} />
+        <UserMenu
+          name="Juan Giraldo"
+          links={[
+            { label: "Mi perfil", icon: Briefcase, onClick: vi.fn() },
+            { label: "Ver ayuda", icon: MonitorSmartphone, onClick: onHelp, className: "sm:hidden" },
+          ]}
+        />
+      </>,
+    );
+
+    const help = screen.getByRole("button", { name: "Ayuda" });
+    const signOut = screen.getByRole("button", { name: "Salir" });
+    expect(help.parentElement).toBe(signOut.parentElement);
+    expect(help.compareDocumentPosition(signOut) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Ver ayuda" })).toHaveClass("sm:hidden", "flex");
+    expect(screen.getByRole("button", { name: "Mi perfil" })).not.toHaveClass("sm:hidden");
+    await userEvent.click(screen.getByRole("button", { name: "Ver ayuda" }));
+    expect(onHelp).toHaveBeenCalledOnce();
+  });
+});
+
 describe("TopBar and UserMenu on narrow screens", () => {
   it("keep the buttons named and the menu inside the screen", () => {
     render(
