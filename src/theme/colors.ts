@@ -32,5 +32,6 @@ export const colors = {
     error: "border-red-600 focus:shadow-focus-danger dark:border-rose-500",
     success: "border-emerald-600 focus:shadow-focus dark:border-emerald-500",
     disabled: "disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 dark:disabled:bg-slate-800",
+    label: "text-sm font-bold text-slate-600 dark:text-slate-300",
   },
 };

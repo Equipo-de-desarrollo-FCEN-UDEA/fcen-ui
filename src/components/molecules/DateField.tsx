@@ -12,6 +12,7 @@ import { createPortal } from "react-dom";
 import { Calendar, X } from "lucide-react";
 import clsx from "clsx";
 import { colors } from "../../theme/colors";
+import { Label } from "../atoms/Label";
 
 export type DateFieldProps = {
   text: string;
@@ -129,12 +130,8 @@ export function DateField({
   };
 
   return (
-    <div className={clsx("flex w-full flex-col gap-1", className)}>
-      {label && (
-        <label id={labelId} htmlFor={fieldId} className={clsx("text-sm font-medium", colors.neutral.text)}>
-          {label}
-        </label>
-      )}
+    <div className={clsx("flex w-full flex-col gap-1.5", className)}>
+      {label && <Label id={labelId} htmlFor={fieldId} text={label} />}
       {!label && ariaLabel && (
         <span id={labelId} hidden>
           {ariaLabel}

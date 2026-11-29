@@ -4,6 +4,7 @@ import type { CountryCode } from "libphonenumber-js/min";
 import { Input } from "../atoms/Input";
 import { CountryFlag } from "../atoms/CountryFlag";
 import { SearchableSelect } from "../atoms/SearchableSelect";
+import { colors } from "../../theme/colors";
 import {
   countryOptions,
   groupDigits,
@@ -100,7 +101,7 @@ export const PhoneInput = ({
 
   return (
     <div className={clsx("flex w-full flex-col gap-1.5", className)}>
-      {label && <span className="text-sm font-bold text-slate-600 dark:text-slate-300">{label}</span>}
+      {label && <span className={colors.field.label}>{label}</span>}
       <div className="flex flex-col gap-2 sm:flex-row">
         <SearchableSelect
           className="w-full shrink-0 sm:w-32"

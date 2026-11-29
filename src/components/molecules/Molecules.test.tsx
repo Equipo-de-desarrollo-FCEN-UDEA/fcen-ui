@@ -2,7 +2,11 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { FolderOpen, Stamp } from "lucide-react";
 import { Input } from "../atoms/Input";
+import { Label } from "../atoms/Label";
+import { SearchableMultiSelect } from "../atoms/SearchableMultiSelect";
+import { SearchableSelect } from "../atoms/SearchableSelect";
 import { CollapsiblePanel } from "./CollapsiblePanel";
+import { DatePicker } from "./DatePicker";
 import { Dropdown } from "./Dropdown";
 import { DropdownAcademicUnit } from "./DropdownAcademicUnit";
 import { EmptyState } from "./EmptyState";
@@ -167,6 +171,52 @@ describe("MultiSelectChips", () => {
     expect(onChange).toHaveBeenCalledWith(["physics", "math"]);
     await user.click(screen.getByRole("button", { name: "Quitar Instituto de Física" }));
     expect(onChange).toHaveBeenLastCalledWith([]);
+  });
+
+  it("takes the label, the state and the message of the form field around it", () => {
+    render(
+      <FormField label="Estados" error="Elegir un estado" id="statuses">
+        {(control) => (
+          <MultiSelectChips
+            id={control.id}
+            state={control.state}
+            aria-describedby={control["aria-describedby"]}
+            options={choices}
+            selected={[]}
+            onChange={vi.fn()}
+          />
+        )}
+      </FormField>,
+    );
+
+    const combobox = screen.getByRole("combobox", { name: "Estados" });
+    expect(combobox).toHaveAttribute("id", "statuses");
+    expect(combobox).toHaveAttribute("aria-invalid", "true");
+    expect(combobox).toHaveAccessibleDescription("Elegir un estado");
+  });
+});
+
+describe("Field labels", () => {
+  it("draw every field label with the style of the form field", () => {
+    render(
+      <>
+        <FormField label="Rango de fechas">{(control) => <Input {...control} />}</FormField>
+        <Label text="Asunto" />
+        <SearchableSelect label="Unidad" options={choices} value="" onChange={vi.fn()} />
+        <SearchableMultiSelect label="Unidades" options={choices} values={[]} onChange={vi.fn()} />
+        <MultiSelectChips label="Unidades académicas" options={choices} selected={[]} onChange={vi.fn()} />
+        <DatePicker label="Fecha de salida" value="" onChange={vi.fn()} />
+        <PhoneInput label="Celular" onChange={vi.fn()} />
+      </>,
+    );
+
+    const style = screen.getByText("Rango de fechas").className;
+    expect(style).toContain("font-bold");
+    expect(style).toContain("text-slate-600");
+    for (const text of ["Asunto", "Unidad", "Unidades", "Unidades académicas", "Fecha de salida"]) {
+      expect(screen.getByText(text).className).toBe(style);
+    }
+    expect(screen.getByText("Celular")).toHaveClass("text-sm", "font-bold", "text-slate-600");
   });
 });
 

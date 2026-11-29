@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Check, ChevronDown } from "lucide-react";
 import clsx from "clsx";
 import { Button } from "./Button";
+import { Label } from "./Label";
 import { colors } from "../../theme/colors";
 
 export type SearchableSelectState = "default" | "error" | "success";
@@ -17,6 +18,7 @@ export type SearchableSelectOption = {
 };
 
 export type SearchableSelectProps = {
+  id?: string;
   options: SearchableSelectOption[];
   value: string;
   onChange: (value: string) => void;
@@ -46,6 +48,7 @@ const normalize = (text: string) =>
   text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[-.,()]/g, "");
 
 export const SearchableSelect = ({
+  id: idProp,
   options,
   value,
   onChange,
@@ -62,7 +65,8 @@ export const SearchableSelect = ({
   "aria-label": ariaLabel,
   "aria-describedby": ariaDescribedBy,
 }: SearchableSelectProps) => {
-  const id = useId();
+  const generatedId = useId();
+  const id = idProp ?? generatedId;
   const helperId = useId();
   const listboxId = `${id}-listbox`;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -149,8 +153,8 @@ export const SearchableSelect = ({
   );
 
   return (
-    <div className={clsx("relative flex w-full flex-col gap-1", className)}>
-      {label && <label htmlFor={id} className={clsx("text-sm font-medium", colors.neutral.text)}>{label}</label>}
+    <div className={clsx("relative flex w-full flex-col gap-1.5", className)}>
+      {label && <Label htmlFor={id} text={label} />}
       <div ref={wrapperRef} className="relative w-full">
         {variant === "outline" && !open ? (
           <Button
@@ -184,7 +188,7 @@ export const SearchableSelect = ({
               id={id}
               type="text"
               role="combobox"
-              aria-label={ariaLabel ?? (label ? undefined : placeholder)}
+              aria-label={ariaLabel ?? (label || idProp ? undefined : placeholder)}
               aria-invalid={state === "error" || undefined}
               aria-describedby={describedBy}
               aria-autocomplete="list"

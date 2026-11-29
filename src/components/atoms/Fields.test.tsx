@@ -26,6 +26,17 @@ describe("SearchableSelect", () => {
     expect(input).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("uses the id it receives so a label outside can name it", () => {
+    render(
+      <>
+        <label htmlFor="unit">Unidad académica</label>
+        <SearchableSelect id="unit" options={choices} value="" onChange={vi.fn()} />
+      </>,
+    );
+
+    expect(screen.getByRole("combobox", { name: "Unidad académica" })).toHaveAttribute("id", "unit");
+  });
+
   it("reports no matches, closes on Escape or an outside click, and supports disabled", async () => {
     const user = userEvent.setup();
     render(
@@ -86,6 +97,17 @@ describe("SearchableMultiSelect", () => {
     await user.click(screen.getByRole("combobox"));
     await user.keyboard("{Backspace}");
     expect(onChange).toHaveBeenLastCalledWith([]);
+  });
+
+  it("uses the id it receives so a label outside can name it", () => {
+    render(
+      <>
+        <label htmlFor="units">Unidades académicas</label>
+        <SearchableMultiSelect id="units" options={choices} values={[]} onChange={vi.fn()} />
+      </>,
+    );
+
+    expect(screen.getByRole("combobox", { name: "Unidades académicas" })).toHaveAttribute("id", "units");
   });
 
   it("shows an empty result message and closes when clicking outside", async () => {

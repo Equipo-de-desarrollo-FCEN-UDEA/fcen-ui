@@ -476,6 +476,61 @@ export const MultiSelects: Story = {
   render: () => <MultiSelectChipsDemo />,
 };
 
+function FieldLabelsDemo() {
+  const [range, setRange] = useState<DateRange>({ from: "2026-01-01", to: "2026-10-12" });
+  const [units, setUnits] = useState(["fisica", "quimica"]);
+  const [statuses, setStatuses] = useState<string[]>([]);
+  return (
+    <div className="flex max-w-sm flex-col gap-5">
+      <FormField label="Rango de fechas">
+        {(control) => (
+          <DateRangePicker
+            id={control.id}
+            aria-label="Rango de fechas"
+            placeholder="Elegir fechas"
+            from={range.from}
+            to={range.to}
+            onChange={setRange}
+          />
+        )}
+      </FormField>
+      <MultiSelectChips
+        label="Unidades académicas"
+        placeholder="Agregar unidad"
+        options={[
+          { value: "fisica", label: "Instituto de Física" },
+          { value: "quimica", label: "Instituto de Química" },
+          { value: "biologia", label: "Instituto de Biología" },
+        ]}
+        selected={units}
+        onChange={setUnits}
+      />
+      <FormField label="Estados">
+        {(control) => (
+          <MultiSelectChips
+            id={control.id}
+            aria-describedby={control["aria-describedby"]}
+            placeholder="Agregar estado"
+            options={[
+              { value: "APPROVED", label: "Aprobada" },
+              { value: "RETURNED", label: "Devuelta" },
+            ]}
+            selected={statuses}
+            onChange={setStatuses}
+          />
+        )}
+      </FormField>
+      <FormField label="Profesores por documento">
+        {(control) => <Input {...control} placeholder="Documento exacto" />}
+      </FormField>
+    </div>
+  );
+}
+
+export const FieldLabels: Story = {
+  render: () => <FieldLabelsDemo />,
+};
+
 export const SelectionSummaries: Story = {
   render: () => (
     <SelectionSummaryCard label="Espacio seleccionado:">
