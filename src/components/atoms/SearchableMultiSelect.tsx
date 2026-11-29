@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Chip } from "./Chip";
+import { Label } from "./Label";
 
 export type SearchableMultiSelectOption = {
   value: string;
@@ -7,6 +8,7 @@ export type SearchableMultiSelectOption = {
 };
 
 export type SearchableMultiSelectProps = {
+  id?: string;
   options: SearchableMultiSelectOption[];
   values: string[];
   onChange: (values: string[]) => void;
@@ -19,6 +21,7 @@ export type SearchableMultiSelectProps = {
 const normalize = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 export const SearchableMultiSelect = ({
+  id: idProp,
   options,
   values,
   onChange,
@@ -27,7 +30,8 @@ export const SearchableMultiSelect = ({
   helperText,
   className,
 }: SearchableMultiSelectProps) => {
-  const id = useId();
+  const generatedId = useId();
+  const id = idProp ?? generatedId;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -74,8 +78,8 @@ export const SearchableMultiSelect = ({
   };
 
   return (
-    <div ref={containerRef} className={`flex w-full flex-col gap-1 ${className ?? ""}`}>
-      {label && <label htmlFor={id} className="text-sm font-medium text-gray-700 dark:text-gray-200">{label}</label>}
+    <div ref={containerRef} className={`flex w-full flex-col gap-1.5 ${className ?? ""}`}>
+      {label && <Label htmlFor={id} text={label} />}
       <div
         className="flex min-h-[42px] flex-wrap items-center gap-1 rounded-xl border border-gray-300 bg-white px-2 py-1 focus-within:border-brand-600 focus-within:shadow-focus dark:border-slate-700 dark:bg-slate-900 dark:focus-within:border-brand-400"
         onClick={() => {
@@ -96,7 +100,7 @@ export const SearchableMultiSelect = ({
           ref={inputRef}
           id={id}
           role="combobox"
-          aria-label={label ? undefined : placeholder}
+          aria-label={label || idProp ? undefined : placeholder}
           aria-autocomplete="list"
           aria-expanded={open}
           aria-controls={`${id}-listbox`}

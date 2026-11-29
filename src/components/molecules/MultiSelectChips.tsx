@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Chip } from "../atoms/Chip";
-import { SearchableSelect } from "../atoms/SearchableSelect";
+import { SearchableSelect, type SearchableSelectState } from "../atoms/SearchableSelect";
 
 export type MultiSelectChipsOption = {
   value: string;
@@ -8,22 +8,28 @@ export type MultiSelectChipsOption = {
 };
 
 export type MultiSelectChipsProps = {
+  id?: string;
   options: MultiSelectChipsOption[];
   selected: string[];
   onChange: (values: string[]) => void;
   placeholder?: string;
   label?: string;
   helperText?: string;
+  state?: SearchableSelectState;
+  "aria-describedby"?: string;
   className?: string;
 };
 
 export const MultiSelectChips = ({
+  id,
   options,
   selected,
   onChange,
   placeholder = "Seleccionar...",
   label,
   helperText,
+  state,
+  "aria-describedby": ariaDescribedBy,
   className,
 }: MultiSelectChipsProps) => {
   const [selectValue, setSelectValue] = useState("");
@@ -39,12 +45,15 @@ export const MultiSelectChips = ({
   return (
     <div className={className}>
       <SearchableSelect
+        id={id}
         label={label}
         options={available}
         value={selectValue}
         onChange={add}
         placeholder={placeholder}
         helperText={helperText}
+        state={state}
+        aria-describedby={ariaDescribedBy}
       />
       {selectedOptions.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">

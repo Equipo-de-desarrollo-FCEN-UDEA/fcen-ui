@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from "react";
 import clsx from "clsx";
 import type { FieldState } from "../atoms/Input";
+import { Label } from "../atoms/Label";
 
 export type FieldControlProps = {
   id: string;
@@ -27,14 +28,7 @@ export const FormField = ({ label, children, helperText, error, required, id, cl
 
   return (
     <div className={clsx("flex w-full flex-col gap-1.5", className)}>
-      <label htmlFor={controlId} className="text-sm font-bold text-slate-600 dark:text-slate-300">
-        {label}
-        {required && (
-          <span aria-hidden className="ml-1 text-red-600 dark:text-rose-400">
-            *
-          </span>
-        )}
-      </label>
+      <Label htmlFor={controlId} text={label} required={required} />
       {children({
         id: controlId,
         state: error ? "error" : "default",
