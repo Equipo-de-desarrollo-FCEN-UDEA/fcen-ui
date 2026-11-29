@@ -14,6 +14,7 @@ export type VideoPlayerLabels = {
 
 export type VideoPlayerProps = {
   src: string;
+  poster?: string;
   subtitlesSrc?: string;
   subtitlesLanguage?: string;
   labels?: Partial<VideoPlayerLabels>;
@@ -88,6 +89,7 @@ const ControlButton = ({ ref, label, onClick, pressed, children }: ControlButton
 
 export const VideoPlayer = ({
   src,
+  poster,
   subtitlesSrc,
   subtitlesLanguage = "es",
   labels,
@@ -245,6 +247,7 @@ export const VideoPlayer = ({
       <video
         ref={videoRef}
         src={src}
+        poster={poster}
         crossOrigin={crossOrigin}
         preload="metadata"
         playsInline

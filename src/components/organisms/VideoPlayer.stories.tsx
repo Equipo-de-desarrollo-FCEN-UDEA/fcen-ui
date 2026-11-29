@@ -6,11 +6,12 @@ import { Modal } from "../molecules/Modal";
 import { VideoPlayer } from "./VideoPlayer";
 import videoUrl from "./fixtures/video-muestra.mp4?url";
 import subtitlesUrl from "./fixtures/subtitulos-muestra.vtt?url";
+import posterUrl from "./fixtures/portada-muestra.jpg?url";
 
 const meta = {
   title: "Video",
   component: VideoPlayer,
-  args: { src: videoUrl, subtitlesSrc: subtitlesUrl, subtitlesLanguage: "es" },
+  args: { src: videoUrl, poster: posterUrl, subtitlesSrc: subtitlesUrl, subtitlesLanguage: "es" },
   decorators: [
     (Story) => (
       <div className="max-w-[624px]">
@@ -30,6 +31,10 @@ export const WithoutSubtitles: Story = {
   args: { subtitlesSrc: undefined },
 };
 
+export const WithoutPoster: Story = {
+  args: { poster: undefined },
+};
+
 export const OtherSpeeds: Story = {
   args: { speeds: [0.75, 1, 1.25] },
 };
@@ -47,7 +52,7 @@ function ModalDemo() {
         size="lg"
         closeOnBackdropClick={false}
       >
-        <VideoPlayer src={videoUrl} subtitlesSrc={subtitlesUrl} />
+        <VideoPlayer src={videoUrl} poster={posterUrl} subtitlesSrc={subtitlesUrl} />
       </Modal>
     </>
   );

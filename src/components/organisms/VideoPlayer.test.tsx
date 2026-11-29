@@ -21,7 +21,7 @@ function setReadOnly(target: object, name: string, value: unknown) {
 }
 
 function renderPlayer(props: Partial<Parameters<typeof VideoPlayer>[0]> = {}) {
-  const view = render(<VideoPlayer src="/video.mp4" subtitlesSrc="/subtitulos.vtt" {...props} />);
+  const view = render(<VideoPlayer src="/video.mp4" poster="/portada.jpg" subtitlesSrc="/subtitulos.vtt" {...props} />);
   const video = view.container.querySelector("video") as HTMLVideoElement;
   const trackElement = view.container.querySelector("track");
   return { ...view, video, track: trackElement ? trackOf(trackElement) : null };
@@ -53,6 +53,7 @@ describe("VideoPlayer", () => {
     expect(video).toHaveAttribute("crossorigin", "anonymous");
     expect(video).toHaveAttribute("preload", "metadata");
     expect(video).toHaveAttribute("src", "/video.mp4");
+    expect(video).toHaveAttribute("poster", "/portada.jpg");
     expect(element).toHaveAttribute("kind", "subtitles");
     expect(element).toHaveAttribute("srclang", "es");
     expect(element).toHaveAttribute("src", "/subtitulos.vtt");
@@ -279,6 +280,7 @@ describe("VideoPlayer", () => {
   it("reports load errors, works without subtitles and takes other labels and speeds", async () => {
     const onError = vi.fn();
     const { video, container } = renderPlayer({
+      poster: undefined,
       subtitlesSrc: undefined,
       onError,
       speeds: [0.75, 1.25],
@@ -293,6 +295,7 @@ describe("VideoPlayer", () => {
     expect(screen.queryByRole("button", { name: "Subtítulos" })).not.toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: "Play" })).toHaveLength(2);
     expect(video).toHaveAttribute("crossorigin", "use-credentials");
+    expect(video).not.toHaveAttribute("poster");
 
     await userEvent.click(screen.getByRole("button", { name: "Speed 1×" }));
     expect(screen.getAllByRole("menuitemradio").map((option) => option.textContent)).toEqual(["0.75×", "1.25×"]);
