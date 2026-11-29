@@ -83,7 +83,7 @@ Dark mode follows the `dark` class on `<html>`.
 
 ## Video
 
-`VideoPlayer` plays a video with its own controls: play and pause, a progress bar with the time, subtitles that start on, speed (0.5×, 1×, 1.5× and 2× by default) and full screen. It never starts by itself. It takes the `src`, an optional `subtitlesSrc` (WebVTT) with its `subtitlesLanguage`, and `labels` to rename any control. The video loads with `crossorigin="anonymous"`, so a server on another origin has to allow it with CORS, and `onError` tells the app when the video could not load. On phones every control keeps a touch area of at least 44 px.
+`VideoPlayer` plays a video with its own controls: play and pause, a progress bar with the time, subtitles that start on, speed (0.5×, 1×, 1.5× and 2× by default) and full screen. It never starts by itself. It takes the `src`, an optional `poster` image shown until it plays, an optional `subtitlesSrc` (WebVTT) with its `subtitlesLanguage`, and `labels` to rename any control. The video loads with `crossorigin="anonymous"`, so a server on another origin has to allow it with CORS, and `onError` tells the app when the video could not load. On phones every control keeps a touch area of at least 44 px.
 
 ## What is inside
 
